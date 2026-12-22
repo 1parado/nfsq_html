@@ -316,7 +316,7 @@
     g.clip();
     drawCover(g, IMG.bg, bx, by, bw, bh);
     g.restore();
-    drawByHeight(g, IMG.bottle, 650, 500, 400);
+    drawByHeight(g, IMG.bottle_home, 650, 500, 400);
     drawByHeight(g, IMG.drop, 250, 480, 190);
     sketch(g, bx, by, bw, bh, 40, INK);
 

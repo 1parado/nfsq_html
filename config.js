@@ -13,7 +13,7 @@ window.GAME_CONFIG = {
       { icon: 'drop_player', text: '点一下屏幕，水滴往上浮；不点就往下沉' },
       { icon: 'obstacle_rock', text: '躲开灰色杂物，碰到一次扣 1 次机会' },
       { icon: 'drop_collect', text: '收集蓝色水滴，每颗加 1 分' },
-      { icon: 'bottle', text: '走到终点的新版水瓶就通关' }
+      { icon: 'bottle_home', text: '走到终点的新版水瓶就通关' }
     ],
     go: '出发',
     tapHint: '点屏幕，让水滴浮起来',
