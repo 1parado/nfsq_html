@@ -17,15 +17,20 @@
   function localUrl(name) { return 'assets/' + name + '.webp'; }
 
   function setImg(img, name) {
-    var settled = false;
+    var settled = false, timer = null;
+    var settle = function () {
+      settled = true;
+      clearTimeout(timer);
+    };
     var fallback = function () {
       if (settled) return;
-      settled = true;
+      settle();
       img.onerror = null;
       img.src = localUrl(name);
     };
+    img.onload = settle;
     img.onerror = fallback;
-    setTimeout(fallback, CDN_TIMEOUT);
+    timer = setTimeout(fallback, CDN_TIMEOUT);
     img.src = cdnUrl(name);
   }
 
