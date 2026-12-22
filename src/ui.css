@@ -1,0 +1,409 @@
+@font-face {
+  font-family: "ZCOOL KuaiLe";
+  src: url("../assets/fonts/zcool-kuaile.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #23424e;
+  --blue: #2f9fc0;
+  --green: #58b693;
+  --muted: #5b7c88;
+  --paper: #fdfbf2;
+  /* 手绘感的不规则圆角 */
+  --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  --font: "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e9f5f2 url("../assets/bg_blur.webp") center / cover no-repeat;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 竖屏舞台：手机上占满，桌面上按 9:16 居中 */
+#stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(100dvh, calc(100vw * 16 / 9));
+  background: var(--paper);
+  box-shadow: 0 12px 40px rgba(20, 60, 80, .28);
+}
+
+/* 全面屏手机比 9:16 更长：直接撑满，不留上下边 */
+@media (max-aspect-ratio: 9/16) {
+  #stage { width: 100vw; height: 100vh; height: 100dvh; }
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s;
+}
+
+.screen.is-active { opacity: 1; visibility: visible; }
+
+.screen:not(#screen-game) {
+  background:
+    linear-gradient(rgba(253, 251, 242, .74), rgba(226, 244, 240, .8)),
+    url("../assets/bg_blur.webp") center / cover no-repeat;
+}
+
+#screen-game {
+  background: url("../assets/bg_stream.webp") center / cover no-repeat;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.6vh, 20px);
+  padding: 6% 7% 11%;
+}
+
+/* ---------- 通用元件 ---------- */
+
+.title {
+  margin: 0;
+  padding-bottom: .35em;
+  font-size: clamp(24px, 7.2vw, 34px);
+  font-size: clamp(24px, 7.2cqw, 34px);
+  font-weight: normal;
+  line-height: 1.3;
+  text-align: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M2 5 C20 1 30 8 48 4 S80 1 98 5 S112 7 118 3' fill='none' stroke='%232f9fc0' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") bottom center / 120px 8px no-repeat;
+}
+
+.btn {
+  display: inline-block;
+  padding: .5em 1.6em;
+  font: inherit;
+  font-size: clamp(18px, 5.4vw, 24px);
+  font-size: clamp(18px, 5.4cqw, 24px);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  background: linear-gradient(#5cc6e0, var(--blue));
+  box-shadow: 3px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+
+.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-green { background: linear-gradient(#86d6b3, var(--green)); }
+.btn-ghost { background: var(--paper); color: var(--ink); }
+
+.card {
+  padding: 16px 20px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  box-shadow: 4px 5px 0 rgba(35, 66, 78, .16);
+}
+
+.link {
+  padding: 6px;
+  font: inherit;
+  font-size: clamp(13px, 3.8vw, 15px);
+  font-size: clamp(13px, 3.8cqw, 15px);
+  color: var(--muted);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+/* ---------- 首页 ---------- */
+
+.brand {
+  margin: 0;
+  font-size: clamp(28px, 8.6vw, 40px);
+  font-size: clamp(28px, 8.6cqw, 40px);
+  letter-spacing: .14em;
+  color: var(--blue);
+}
+
+.bottle-home,
+.bottle-shop { filter: drop-shadow(3px 4px 0 rgba(35, 66, 78, .2)); }
+.bottle-home { height: 34%; }
+
+/* 购买页放的是真实产品图，加一圈白边和投影，免得白瓶身在浅色背景上看不清 */
+.bottle-shop {
+  height: 34%;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(2px 3px 0 rgba(35, 66, 78, .22));
+}
+
+/* ---------- 规则页 ---------- */
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(15px, 4.4vw, 19px);
+  font-size: clamp(15px, 4.4cqw, 19px);
+  line-height: 1.35;
+}
+
+.rules img { flex: none; width: auto; height: 34px; }
+
+/* ---------- 游戏页 ---------- */
+
+.hud {
+  position: absolute;
+  top: 2.4%;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 20px;
+  background: rgba(253, 251, 242, .92);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+}
+
+.hud-chip img { width: auto; height: 20px; }
+#hud-chances img { height: 22px; transition: opacity .2s, transform .2s; }
+#hud-chances img.is-lost { opacity: .22; transform: scale(.8); }
+
+.progress {
+  position: absolute;
+  top: 10.5%;
+  left: 9%;
+  right: 9%;
+  height: 14px;
+  background: rgba(253, 251, 242, .92);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+  pointer-events: none;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #8fd8ea, var(--blue));
+  border-radius: 999px;
+}
+
+.progress-mark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: auto;
+  height: 30px;
+  transform: translate(-50%, -50%);
+}
+
+.progress-goal {
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  width: auto;
+  height: 36px;
+  transform: translateY(-50%);
+}
+
+.world { position: absolute; inset: 0; pointer-events: none; }
+
+.item { position: absolute; left: 0; top: 0; will-change: transform; }
+.item img { display: block; width: auto; height: 100%; }
+
+/* 白边加投影，让浅蓝水滴在浅蓝水面上看得清 */
+#player img {
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(2px 3px 0 rgba(35, 66, 78, .28));
+}
+
+.is-collected img { animation: collected .28s ease-out forwards; }
+.is-hit img { animation: hit .28s ease-out forwards; }
+#player.is-hurt img { animation: hurt .45s; }
+#player.is-blink img { animation: blink .3s steps(2) infinite; }
+#player.is-sunk img { animation: sunk .8s ease-in forwards; }
+#bottle.is-gulp img { animation: gulp .6s ease-in-out; }
+#stage.is-shake { animation: shake .3s; }
+
+@keyframes collected { to { transform: scale(1.5); opacity: 0; } }
+@keyframes hit { to { transform: scale(.6) rotate(25deg); opacity: 0; } }
+@keyframes hurt {
+  25% { transform: translateX(-5px) scale(.9); }
+  50% { transform: translateX(5px) scale(.9); }
+  75% { transform: translateX(-3px); }
+}
+@keyframes blink { 50% { opacity: .35; } }
+@keyframes sunk { to { transform: translateY(40px) rotate(20deg); opacity: 0; } }
+@keyframes gulp {
+  40% { transform: scale(1.08, .94); }
+  70% { transform: scale(.97, 1.05); }
+}
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.hint {
+  position: absolute;
+  top: 82%;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 4px 16px;
+  font-size: clamp(16px, 4.8vw, 20px);
+  font-size: clamp(16px, 4.8cqw, 20px);
+  background: rgba(253, 251, 242, .9);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+  pointer-events: none;
+  transition: opacity .4s;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.hint.is-hidden { opacity: 0; animation: none; }
+
+@keyframes pulse {
+  50% { transform: translateY(-4px); }
+}
+
+/* ---------- 结算页 ---------- */
+
+.result-card {
+  width: 100%;
+  padding: 18px 16px 20px;
+  text-align: center;
+}
+
+.status { margin: 0 0 6px; font-size: clamp(14px, 4.2vw, 17px); font-size: clamp(14px, 4.2cqw, 17px); color: var(--blue); }
+.status.is-lose { color: #b0705a; }
+.score-label { margin: 0; font-size: clamp(15px, 4.4vw, 18px); font-size: clamp(15px, 4.4cqw, 18px); color: var(--muted); }
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.score b {
+  font-size: clamp(54px, 17vw, 76px);
+  font-size: clamp(54px, 17cqw, 76px);
+  font-weight: normal;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+.score img { width: auto; height: 38px; }
+.slogan { margin: 6px 0 0; font-size: clamp(20px, 6vw, 26px); font-size: clamp(20px, 6cqw, 26px); }
+
+/* ---------- 购买页 ---------- */
+
+.coupon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 24px;
+  background: var(--paper);
+  border: 3px dashed var(--ink);
+  border-radius: var(--wobble);
+  transform: rotate(-1.5deg);
+}
+
+.coupon-name { font-size: clamp(18px, 5.4vw, 22px); font-size: clamp(18px, 5.4cqw, 22px); color: var(--blue); }
+.coupon-note { font-size: clamp(11px, 3.2vw, 13px); font-size: clamp(11px, 3.2cqw, 13px); color: var(--muted); }
+
+/* ---------- 弹层 ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 50, 65, .58);
+}
+
+.modal[hidden] { display: none; }
+
+.modal-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(86vw, 360px);
+  max-height: 92vh;
+  padding: 16px;
+  overflow: auto;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  box-shadow: 5px 6px 0 rgba(35, 66, 78, .3);
+}
+
+.modal-box img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.modal-tip { margin: 0; font-size: 13px; color: var(--muted); }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.modal-small { text-align: center; }
+.modal-small h3 { margin: 0; font-size: 22px; font-weight: normal; }
+.modal-small p { margin: 0; font-size: 15px; line-height: 1.5; }

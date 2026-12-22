@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>寻源小水滴 · 农夫山泉</title>
+  <link rel="icon" href="assets/drop_player.png">
+  <link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+  <main id="stage">
+
+    <!-- 首页 -->
+    <section class="screen is-active" id="screen-home">
+      <div class="page">
+        <p class="brand" id="brand"></p>
+        <img class="float bottle-home" src="assets/bottle.png" alt="新版水瓶">
+        <h1 class="title" id="home-title"></h1>
+        <button class="btn" id="btn-start" type="button"></button>
+      </div>
+    </section>
+
+    <!-- 规则页 -->
+    <section class="screen" id="screen-rules">
+      <div class="page">
+        <h2 class="title" id="rules-title"></h2>
+        <ul class="rules card" id="rules"></ul>
+        <button class="btn" id="btn-go" type="button"></button>
+      </div>
+    </section>
+
+    <!-- 游戏页 -->
+    <section class="screen" id="screen-game">
+      <div class="hud">
+        <div class="hud-chip"><img src="assets/drop_collect.png" alt=""><span id="hud-score">0</span></div>
+        <div class="hud-chip" id="hud-chances"></div>
+      </div>
+      <div class="progress">
+        <div class="progress-fill" id="progress-fill"></div>
+        <img class="progress-mark" id="progress-mark" src="assets/drop_player.png" alt="">
+        <img class="progress-goal" src="assets/bottle.png" alt="">
+      </div>
+      <div class="world" id="world">
+        <div class="item" id="bottle"><img src="assets/bottle.png" alt="新版水瓶"></div>
+        <div class="item" id="player"><img src="assets/drop_player.png" alt="小水滴"></div>
+      </div>
+      <p class="hint" id="tap-hint"></p>
+    </section>
+
+    <!-- 结算页 -->
+    <section class="screen" id="screen-result">
+      <div class="page">
+        <div class="card result-card">
+          <p class="status" id="result-status"></p>
+          <p class="score-label" id="result-score-label"></p>
+          <p class="score"><b id="result-score">0</b><img src="assets/drop_collect.png" alt=""></p>
+          <p class="slogan" id="result-slogan"></p>
+        </div>
+        <button class="btn" id="btn-card" type="button"></button>
+        <button class="btn btn-green" id="btn-coupon" type="button"></button>
+        <button class="btn btn-ghost" id="btn-again" type="button"></button>
+      </div>
+    </section>
+
+    <!-- 购买页 -->
+    <section class="screen" id="screen-shop">
+      <div class="page">
+        <img class="float bottle-shop" src="assets/bottle_shop.png" alt="新版山泉水">
+        <h2 class="title" id="shop-title"></h2>
+        <div class="coupon">
+          <span class="coupon-name" id="shop-coupon"></span>
+          <span class="coupon-note" id="shop-coupon-note"></span>
+        </div>
+        <button class="btn btn-green" id="btn-look" type="button"></button>
+        <button class="link" id="btn-home" type="button"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 打卡图 -->
+  <div class="modal" id="modal-card" hidden>
+    <div class="modal-box">
+      <img id="card-img" alt="打卡图">
+      <p class="modal-tip" id="card-tip"></p>
+      <div class="modal-actions">
+        <a class="btn" id="card-download" download="寻源打卡图.png"></a>
+        <button class="btn btn-ghost" id="card-close" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演示提示 -->
+  <div class="modal" id="modal-demo" hidden>
+    <div class="modal-box modal-small">
+      <h3 id="demo-title"></h3>
+      <p id="demo-body"></p>
+      <button class="btn" id="demo-ok" type="button"></button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="src/card-assets.js"></script>
+  <script src="src/logic.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
