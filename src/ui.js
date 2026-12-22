@@ -9,6 +9,51 @@
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
+  /* 图片先从 jsDelivr 拿，拿不到或超过 4 秒没回来就退回本地文件 */
+  var CDN_TIMEOUT = 4000;
+  var probes = [];   // 探测用的图片要留住引用，否则浏览器可能把加载中的对象回收掉
+
+  function cdnUrl(name) { return C.cdn + 'assets/' + name + '.webp'; }
+  function localUrl(name) { return 'assets/' + name + '.webp'; }
+
+  function setImg(img, name) {
+    var settled = false;
+    var fallback = function () {
+      if (settled) return;
+      settled = true;
+      img.onerror = null;
+      img.src = localUrl(name);
+    };
+    img.onerror = fallback;
+    setTimeout(fallback, CDN_TIMEOUT);
+    img.src = cdnUrl(name);
+  }
+
+  function loadBg(prop, name) {
+    var probe = new Image();
+    var settled = false;
+    // 自定义属性里的相对地址会按 CSS 文件所在目录解析，这里要换成绝对地址
+    var fallback = new URL(localUrl(name), document.baseURI).href;
+    var apply = function (url) {
+      if (settled) return;
+      settled = true;
+      document.documentElement.style.setProperty(prop, 'url(' + url + ')');
+    };
+    probes.push(probe);
+    probe.onload = function () { apply(probe.src); };
+    probe.onerror = function () { apply(fallback); };
+    setTimeout(function () { apply(fallback); }, CDN_TIMEOUT);
+    probe.src = cdnUrl(name);
+  }
+
+  function loadStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-asset]'), function (img) {
+      setImg(img, img.getAttribute('data-asset'));
+    });
+    loadBg('--bg-game', 'bg_stream');
+    loadBg('--bg-blur', 'bg_blur');
+  }
+
   var stage = $('stage');
   var world = $('world');
   var screens = {
@@ -50,8 +95,8 @@
     t.rules.forEach(function (r) {
       var li = document.createElement('li');
       var img = document.createElement('img');
-      img.src = 'assets/' + r.icon + '.png';
       img.alt = '';
+      setImg(img, r.icon);
       var span = document.createElement('span');
       span.textContent = r.text;
       li.appendChild(img);
@@ -62,8 +107,8 @@
     var box = $('hud-chances');
     for (var i = 0; i < C.chance; i++) {
       var im = document.createElement('img');
-      im.src = 'assets/drop_player.png';
       im.alt = '';
+      setImg(im, 'drop_player');
       box.appendChild(im);
     }
   }
@@ -89,6 +134,7 @@
   function startRun() {
     cancelAnimationFrame(raf);
     measure();
+    GameMusic.start();
     run = L.createRun(C, aspect);
     els.forEach(function (el) { el.remove(); });
     els.clear();
@@ -125,8 +171,8 @@
     el.className = 'item';
     el.style.height = (C.sprites[it.sprite].h * 100) + '%';
     var img = document.createElement('img');
-    img.src = 'assets/' + it.sprite + '.png';
     img.alt = '';
+    setImg(img, it.sprite);
     el.appendChild(img);
     world.appendChild(el);
     return el;
@@ -339,12 +385,16 @@
     $('btn-again').addEventListener('click', startRun);
     $('btn-card').addEventListener('click', openCard);
     $('btn-coupon').addEventListener('click', function () { show('shop'); });
-    $('btn-home').addEventListener('click', function () { show('home'); });
+    $('btn-home').addEventListener('click', function () { GameMusic.stop(); show('home'); });
+    $('btn-music').addEventListener('click', function () {
+      $('btn-music').classList.toggle('is-off', GameMusic.toggle());
+    });
     $('btn-look').addEventListener('click', function () { $('modal-demo').hidden = false; });
     $('demo-ok').addEventListener('click', function () { $('modal-demo').hidden = true; });
     $('card-close').addEventListener('click', function () { $('modal-card').hidden = true; });
 
     screens.game.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('#btn-music')) return;
       e.preventDefault();
       if (!run) return;
       L.tap(run, C);
@@ -379,5 +429,6 @@
   fillText();
   bind();
   preload();
+  loadStatic();
   measure();
 })();

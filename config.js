@@ -1,6 +1,9 @@
 /* 《寻源小水滴》全部文案与数值，改玩法或换文案只改这里。
    长度统一用「舞台高度」做单位：舞台宽 = 9/16 舞台高度。 */
 window.GAME_CONFIG = {
+  /* 图片走 jsDelivr 加速；加载失败时自动回退到仓库里的本地文件 */
+  cdn: 'https://cdn.jsdelivr.net/gh/1parado/nfsq_html@main/',
+
   text: {
     brand: '农夫山泉',
     title: '和小水滴一起去寻源',

@@ -10,6 +10,9 @@
   --green: #58b693;
   --muted: #5b7c88;
   --paper: #fdfbf2;
+  /* 背景图由 ui.js 从 jsDelivr 加载后写进来，这里先占位 */
+  --bg-blur: none;
+  --bg-game: none;
   /* 手绘感的不规则圆角 */
   --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
   --font: "ZCOOL KuaiLe", "STXingkai", "华文行楷", "KaiTi", "楷体", sans-serif;
@@ -24,7 +27,11 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #e9f5f2 url("../assets/bg_blur.webp") center / cover no-repeat;
+  background-color: #e9f5f2;
+  background-image: var(--bg-blur);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font);
   -webkit-user-select: none;
@@ -60,13 +67,21 @@ body {
 .screen.is-active { opacity: 1; visibility: visible; }
 
 .screen:not(#screen-game) {
-  background:
+  background-color: var(--paper);
+  background-image:
     linear-gradient(rgba(253, 251, 242, .74), rgba(226, 244, 240, .8)),
-    url("../assets/bg_blur.webp") center / cover no-repeat;
+    var(--bg-blur);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 #screen-game {
-  background: url("../assets/bg_stream.webp") center / cover no-repeat;
+  background-color: var(--paper);
+  background-image: var(--bg-game);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   touch-action: none;
   cursor: pointer;
 }
@@ -154,13 +169,9 @@ body {
 }
 
 .bottle-home,
-.bottle-shop { filter: drop-shadow(3px 4px 0 rgba(35, 66, 78, .2)); }
-.bottle-home { height: 34%; }
-
-/* 购买页放的是真实产品图，加一圈白边和投影，免得白瓶身在浅色背景上看不清 */
 .bottle-shop {
   height: 34%;
-  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(2px 3px 0 rgba(35, 66, 78, .22));
+  filter: drop-shadow(3px 4px 0 rgba(35, 66, 78, .2));
 }
 
 /* ---------- 规则页 ---------- */
@@ -211,8 +222,30 @@ body {
 }
 
 .hud-chip img { width: auto; height: 20px; }
+#hud-chances { margin-left: auto; }
 #hud-chances img { height: 22px; transition: opacity .2s, transform .2s; }
 #hud-chances img.is-lost { opacity: .22; transform: scale(.8); }
+
+.hud-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 6px;
+  padding: 0;
+  color: var(--ink);
+  background: rgba(253, 251, 242, .92);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hud-btn svg { width: 20px; height: 20px; }
+.hud-btn .slash { display: none; }
+.hud-btn.is-off { color: var(--muted); }
+.hud-btn.is-off .slash { display: inline; }
 
 .progress {
   position: absolute;

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>寻源小水滴 · 农夫山泉</title>
-  <link rel="icon" href="assets/drop_player.png">
+  <link rel="icon" href="assets/drop_player.webp">
   <link rel="stylesheet" href="src/ui.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
     <section class="screen is-active" id="screen-home">
       <div class="page">
         <p class="brand" id="brand"></p>
-        <img class="float bottle-home" src="assets/bottle.png" alt="新版水瓶">
+        <img class="float bottle-home" data-asset="bottle_home" alt="新版水瓶">
         <h1 class="title" id="home-title"></h1>
         <button class="btn" id="btn-start" type="button"></button>
       </div>
@@ -32,17 +32,25 @@
     <!-- 游戏页 -->
     <section class="screen" id="screen-game">
       <div class="hud">
-        <div class="hud-chip"><img src="assets/drop_collect.png" alt=""><span id="hud-score">0</span></div>
+        <div class="hud-chip"><img data-asset="drop_collect" alt=""><span id="hud-score">0</span></div>
         <div class="hud-chip" id="hud-chances"></div>
+        <button class="hud-btn" id="btn-music" type="button" aria-label="音乐开关">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l9-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.5" cy="18" r="2.5" fill="currentColor"/>
+            <circle cx="15.5" cy="16" r="2.5" fill="currentColor"/>
+            <path class="slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
       <div class="progress">
         <div class="progress-fill" id="progress-fill"></div>
-        <img class="progress-mark" id="progress-mark" src="assets/drop_player.png" alt="">
-        <img class="progress-goal" src="assets/bottle.png" alt="">
+        <img class="progress-mark" id="progress-mark" data-asset="drop_player" alt="">
+        <img class="progress-goal" data-asset="bottle" alt="">
       </div>
       <div class="world" id="world">
-        <div class="item" id="bottle"><img src="assets/bottle.png" alt="新版水瓶"></div>
-        <div class="item" id="player"><img src="assets/drop_player.png" alt="小水滴"></div>
+        <div class="item" id="bottle"><img data-asset="bottle" alt="新版水瓶"></div>
+        <div class="item" id="player"><img data-asset="drop_player" alt="小水滴"></div>
       </div>
       <p class="hint" id="tap-hint"></p>
     </section>
@@ -53,7 +61,7 @@
         <div class="card result-card">
           <p class="status" id="result-status"></p>
           <p class="score-label" id="result-score-label"></p>
-          <p class="score"><b id="result-score">0</b><img src="assets/drop_collect.png" alt=""></p>
+          <p class="score"><b id="result-score">0</b><img data-asset="drop_collect" alt=""></p>
           <p class="slogan" id="result-slogan"></p>
         </div>
         <button class="btn" id="btn-card" type="button"></button>
@@ -65,7 +73,7 @@
     <!-- 购买页 -->
     <section class="screen" id="screen-shop">
       <div class="page">
-        <img class="float bottle-shop" src="assets/bottle_shop.png" alt="新版山泉水">
+        <img class="float bottle-shop" data-asset="bottle_home" alt="新版山泉水">
         <h2 class="title" id="shop-title"></h2>
         <div class="coupon">
           <span class="coupon-name" id="shop-coupon"></span>
@@ -102,6 +110,7 @@
   <script src="config.js"></script>
   <script src="src/card-assets.js"></script>
   <script src="src/logic.js"></script>
+  <script src="src/music.js"></script>
   <script src="src/ui.js"></script>
 </body>
 </html>
